@@ -13,12 +13,13 @@ pros::MotorGroup left_mg({-6, -9}, pros::MotorGearset::blue);
 pros::MotorGroup right_mg({1, 2}, pros::MotorGearset::blue);
 
 //Left has 7, 2: Right has 10, 9
-pros::MotorGroup cascade_left({-17, 18}, pros::MotorGearset::blue);
+pros::MotorGroup cascade_left({17, -18}, pros::MotorGearset::blue);
 pros::MotorGroup cascade_right({13, -11}, pros::MotorGearset::blue); 
 
 pros::ADIDigitalOut clamp_piston('H');
-pros::Imu inertial(11);
+pros::Imu inertial(14);
 
+pros::Distance distance(3); 
 //Change later
 lemlib::Drivetrain drivetrain(&left_mg,                   // left motor group
                               &right_mg,                  // right motor group

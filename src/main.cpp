@@ -8,6 +8,7 @@
 #include "routes/recf/2pinrollerleft.h"
 #include "routes/recf/3pinleftside.h"
 #include "routes/recf/skills.h"
+#include "routes/recf/midstackskills.h"
 
 /**
  * A callback function for LLEMU's center button.
@@ -125,7 +126,7 @@ void autonomous()
 	// Skills Auton - MUST FLIP TO BE AUTON 2
 	else if (auton == 3)
 	{
-		skills();
+		midstackskills();
 	}
 
 	else if (auton == 4)
@@ -295,7 +296,7 @@ void opcontrol()
 			piston_val = !piston_val;
 
 			// Macro
-			if (piston_val)
+			if (!piston_val)
 			{
 				clamp_piston.set_value(true);
 				cascade_left.move_velocity(600);
@@ -308,7 +309,7 @@ void opcontrol()
 				cascade_right.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 			}
 		}
-		if (piston_val)
+		if (!piston_val)
 		{
 			clamp_piston.set_value(true);
 		}

@@ -28,7 +28,7 @@ void threepinright()
     cascade_left.move_relative(-950, 600);
     cascade_right.move_relative(-950, 600);
 
-    drivePID(3, 1, 400);
+    drivePID(6, 1, 400);
     clamp_piston.set_value(false); // PLOP!
 
     drivePID(-28, 1, 1050); // Back out of goal

@@ -123,6 +123,84 @@ void drivePID(double desired_inches, double velocita, int waitTime)
     return; 
 }
 
+void slamPIDDistance(double desired_inches, double distanceDetected, double velocita, int waitTime)
+{
+    double distance_min_power = 20; 
+    int currTime = 0;
+    double slew = 5;
+    double power = 0;
+    int integral = 0;
+    double derivative = 0;
+
+    double desired_degrees = inchesToDegrees(desired_inches, aryans_constant);
+    double curr_pos = (left_mg.get_position() + right_mg.get_position()) / 2;
+    double prev_pos = curr_pos;
+
+    double desired_position = curr_pos + desired_degrees;
+
+    double error = desired_position - curr_pos;
+
+    // pros::lcd::print(3, "Degrees: %f", desired_degrees);
+    while (fabs(error) > 1 && currTime < waitTime)
+    {
+        curr_pos = (left_mg.get_position() + right_mg.get_position()) / 2;
+        // pros::lcd::print(6, "currTime: %i", currTime);
+        // pros::lcd::print(4, "Error: %f", error);
+        // pros::lcd::print(5, "Power: %f", power);
+
+        error = desired_position - curr_pos;
+        derivative = curr_pos - prev_pos;
+
+        power = ((error * kP) + (integral * kI) + (derivative * kD));
+
+        // Ensures that we at least move with the min_power; at least 2/127 or whatever it is.
+
+        if (fabs(power) > slew)
+        {
+            power > 0 ? power = slew : power = -slew;
+        }
+        else if (fabs(power) > max_power)
+        {
+            power > 0 ? power = max_power : power = -max_power;
+        }
+        if (fabs(power) < min_power)
+        {
+            power > 0 ? power = min_power : power = -min_power;
+        }
+
+        //If we're super close to the wall
+        if (distance.get() < 200)
+        {
+            power > 0 ? power = distance_min_power : power = -distance_min_power;
+            left_mg.move(power * velocita);
+            right_mg.move(power * velocita);
+        }
+        else
+        {
+            left_mg.move(power * velocita);
+            right_mg.move(power * velocita);
+        }
+
+        if (currTime > waitTime)
+        {
+            return;
+        }
+
+        prev_pos = curr_pos;
+        currTime += 20;
+        slew += 8;
+
+        pros::delay(20);
+    }
+    left_mg.move_velocity(0);
+    right_mg.move_velocity(0);
+
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+    return;
+}
+
 void drivePIDUncapped(double desired_inches, double velocita, int waitTime)
 {
     int currTime = 0; 
