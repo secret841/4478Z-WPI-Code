@@ -17,7 +17,7 @@
  * "I was pressed!" and nothing.
  */
 
-int auton = 3;
+int auton = 2;
 void on_center_button()
 {
 	auton++;
@@ -159,7 +159,7 @@ void autonomous()
  */
 void opcontrol()
 {
-	bool piston_val = true;
+	bool piston_val = false;
 
 	while (true)
 	{

@@ -44,8 +44,8 @@ void midstackskills()
     drivePID(-13.8, 1, 1000); // Back out of matchloader
     drivePID(-23.5, 1, 1500); //Go Back a little to set up for next part
 
-    cascade_left.move_relative(1350, 600);
-    cascade_right.move_relative(1350, 600);
+    cascade_left.move_relative(1650, 600);
+    cascade_right.move_relative(1650, 600);
 
     //Finagle
     turnPID(-90, 1, 1000); 
@@ -58,10 +58,12 @@ void midstackskills()
     drivePID(-29, 1, 1500); 
     turnPID(90, 1, 1500); //Turn to mid goal
 
-    drivePID(25, 1, 1500); //Drive to mid goal
+    drivePID(20, 0.9, 1500); //Drive to mid goal
 
-    cascade_left.move_relative(-1250, 600);
-    cascade_right.move_relative(-1250, 600); 
+    cascade_left.move_relative(-1550, 450);
+    cascade_right.move_relative(-1550, 450); 
+
+    drivePID(10, 0.7, 500); 
 
     clamp_piston.set_value(false);
 
@@ -70,6 +72,9 @@ void midstackskills()
 
     slamPIDDistance(-85, 200, 1, 3000); //Slam into wall
 
+    cascade_left.move_relative(-450, 600);
+    cascade_right.move_relative(-450, 600); 
+    pros::delay(300); 
     drivePID(5, 1, 1000); //Get out of wall
     turnPID(0, 1, 1000); 
 
@@ -80,23 +85,28 @@ void midstackskills()
 
     pros::delay(500); 
 
-    drivePID(-25, 1, 1500); //Back out of goal
+    drivePID(-25, 1, 1500); //Back out of matchloader
 
     turnPID(130, 1, 1500);
 
-    cascade_left.move_relative(1550, 600);
-    cascade_right.move_relative(1550, 600);
-    drivePID(80, 1, 3500);
+    cascade_left.move_relative(1950, 600);
+    cascade_right.move_relative(1950, 600);
+    drivePID(75, 0.9, 3500);
 
-    cascade_left.move_relative(-1850, 600);
-    cascade_right.move_relative(-1850, 600);
+    cascade_left.move_relative(-1950, 450);
+    cascade_right.move_relative(-1950, 450);
 
-    drivePID(5, 1, 500); //Push into goal while scoring
+    drivePID(8, 1, 800); //Push into goal while scoring
     clamp_piston.set_value(false); //Clamp off
 
     drivePID(-15, 1, 1000); //Back up
-    turnPID(100, 1, 1500); //Turn
+    turnPID(140, 1, 1500); //Turn
     slamPIDDistance(-85, 200, 1, 3000); // Slam into wall
+
+    cascade_left.move_relative(-650, 600); 
+    cascade_right.move_relative(-650, 600);
+
+    pros::delay(200); 
     drivePID(5, 1, 500); //Get out of wall
 
     turnPID(0, 1, 1000);
@@ -104,18 +114,27 @@ void midstackskills()
     driveAndSlowPID(32.5, 250, 0.75, 1000); // Approach, then clamp
     pros::delay(600);
 
-    driveAndClampPID(35, 100, 20, 0.7, 1650); // Clamp at match loader here (For 3rd one on goal)
+    driveAndClampPID(45, 100, 20, 0.9, 1650); // Clamp at match loader here (For 3rd one on goal)
 
     cascade_left.move_relative(250, 600);
     cascade_right.move_relative(250, 600);
 
-    pros::delay(500);
+    pros::delay(500); 
 
-    drivePID(-25, 1, 1500); // Back out of goal
-
+    drivePID(-25, 1, 1500); // Back out of matchloader
     turnPID(130, 1, 1500);
 
-    cascade_left.move_relative(1550, 600);
-    cascade_right.move_relative(1550, 600);
-    drivePID(80, 1, 3500);
+    cascade_left.move_relative(2950, 600);
+    cascade_right.move_relative(2950, 600);
+    drivePID(75, 0.9, 3500);
+
+    
+    cascade_left.move_relative(-2550, 450);
+    cascade_right.move_relative(-2550, 450);
+
+    drivePID(5, 1, 1000);
+
+    clamp_piston.set_value(false); //Clamp off
+
+    drivePID(-15, 1, 1000); 
 }

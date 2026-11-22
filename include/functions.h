@@ -125,7 +125,7 @@ void drivePID(double desired_inches, double velocita, int waitTime)
 
 void slamPIDDistance(double desired_inches, double distanceDetected, double velocita, int waitTime)
 {
-    double distance_min_power = 20; 
+    double distance_min_power = 15; 
     int currTime = 0;
     double slew = 5;
     double power = 0;
@@ -169,11 +169,11 @@ void slamPIDDistance(double desired_inches, double distanceDetected, double velo
         }
 
         //If we're super close to the wall
-        if (distance.get() < 200)
+        if (distance.get() < 250)
         {
             power > 0 ? power = distance_min_power : power = -distance_min_power;
-            left_mg.move(power * velocita);
-            right_mg.move(power * velocita);
+            left_mg.move(power);
+            right_mg.move(power);
         }
         else
         {
