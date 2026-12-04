@@ -3,6 +3,7 @@
 #include "motors.h"
 #include "lemlib/api.hpp"
 #include "routes/vex/turnleft2pin.h"
+#include "routes/vex/turnright3pin.h"
 #include "routes/recf/2pinrollerright.h"
 #include "routes/recf/3pinright.h"
 #include "routes/recf/2pinrollerleft.h"
@@ -23,11 +24,13 @@ void on_center_button()
 	auton++;
 	if (auton == 1)
 	{
-		pros::lcd::print(4, "2 Pin Roller Right Side Selected");
+		//pros::lcd::print(4, "2 Pin Roller Right Side Selected");
+		pros::lcd::print(4, "Turn Left 2 Pin");
 	}
 	else if (auton == 2)
 	{
-		pros::lcd::print(4, "3 Pin Right Side Selected");
+		// pros::lcd::print(4, "3 Pin Right Side Selected");
+		pros::lcd::print(4, "Turn Right 3 Pin");
 	}
 	else if (auton == 3)
 	{
@@ -121,7 +124,8 @@ void autonomous()
 	// Turn Right First
 	else if (auton == 2)
 	{
-		threepinright();
+		//threepinright();
+		turnright3pin(); 
 	}
 	// Skills Auton - MUST FLIP TO BE AUTON 2
 	else if (auton == 3)
@@ -159,7 +163,7 @@ void autonomous()
  */
 void opcontrol()
 {
-	bool piston_val = false;
+	bool piston_val = true;
 
 	while (true)
 	{

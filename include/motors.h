@@ -9,7 +9,7 @@ pros::Controller master(pros::E_CONTROLLER_MASTER);
 // Front to back ports
 
 //It was 2, -3, 7 before
-pros::MotorGroup left_mg({-6, -9}, pros::MotorGearset::blue);
+pros::MotorGroup left_mg({-5, -9}, pros::MotorGearset::blue);
 pros::MotorGroup right_mg({1, 2}, pros::MotorGearset::blue);
 
 //Left has 7, 2: Right has 10, 9
@@ -20,6 +20,7 @@ pros::ADIDigitalOut clamp_piston('H');
 pros::Imu inertial(14);
 
 pros::Distance distance(3); 
+pros::Distance front_distance(16); 
 //Change later
 lemlib::Drivetrain drivetrain(&left_mg,                   // left motor group
                               &right_mg,                  // right motor group

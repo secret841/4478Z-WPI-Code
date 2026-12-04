@@ -664,6 +664,300 @@ void driveInArc(double arcRadius, double desiredDegrees, int waitTime)
     }
 }
 
+void sensePin(double desired_inches, double clampDistance, double distanceDetected, double velocita, int waitTime, double distance_min_power)
+{
+    int currTime = 0;
+    double slew = 5;
+    double power = 0;
+    int integral = 0;
+    double derivative = 0;
+
+    double desired_degrees = inchesToDegrees(desired_inches, aryans_constant);
+    double curr_pos = (left_mg.get_position() + right_mg.get_position()) / 2;
+    double prev_pos = curr_pos;
+
+    double desired_position = curr_pos + desired_degrees;
+
+    double error = desired_position - curr_pos;
+
+    // pros::lcd::print(3, "Degrees: %f", desired_degrees);
+    while (fabs(error) > 1 && currTime < waitTime)
+    {
+        curr_pos = (left_mg.get_position() + right_mg.get_position()) / 2;
+        // pros::lcd::print(6, "currTime: %i", currTime);
+        // pros::lcd::print(4, "Error: %f", error);
+        // pros::lcd::print(5, "Power: %f", power);
+
+        error = desired_position - curr_pos;
+        derivative = curr_pos - prev_pos;
+
+        power = ((error * kP) + (integral * kI) + (derivative * kD));
+
+        // Ensures that we at least move with the min_power; at least 2/127 or whatever it is.
+
+        if (fabs(power) > slew)
+        {
+            power > 0 ? power = slew : power = -slew;
+        }
+        else if (fabs(power) > max_power)
+        {
+            power > 0 ? power = max_power : power = -max_power;
+        }
+        if (fabs(power) < min_power)
+        {
+            power > 0 ? power = min_power : power = -min_power;
+        }
+
+        // If we're super close to the wall
+        if (front_distance.get() < distanceDetected)
+        {
+            power > 0 ? power = distance_min_power : power = -distance_min_power;
+            left_mg.move(power);
+            right_mg.move(power);
+        }
+        else
+        {
+            left_mg.move(power * velocita);
+            right_mg.move(power * velocita);
+        }
+
+        if (front_distance.get() < clampDistance)
+        {
+            clamp_piston.set_value(true);
+            left_mg.move_velocity(0);
+            right_mg.move_velocity(0);
+
+            left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            return;
+        }
+
+        if (currTime > waitTime)
+        {
+            clamp_piston.set_value(true);
+            left_mg.move_velocity(0);
+            right_mg.move_velocity(0);
+
+            left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            return;
+        }
+
+        prev_pos = curr_pos;
+        currTime += 20;
+        slew += 8;
+
+        pros::delay(20);
+    }
+    left_mg.move_velocity(0);
+    right_mg.move_velocity(0);
+
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+    clamp_piston.set_value(true); //Clamp pin once we've found the pin
+
+    return;
+}
+
+int turnToPin(int start, int senseDistance, int waitTime, int velocit)
+{
+    double threshold_degrees = 10; 
+    
+    double derivative = 0;
+
+    double integral = 0;
+    double power = 0;
+    int currWait = 0;
+    double currAngle = inertial.get_rotation();
+    double prevAngle = inertial.get_rotation();
+
+    //Currently a sweep of 10 degrees
+    double desiredAngle = currAngle + threshold_degrees; 
+
+    double error = desiredAngle - currAngle;
+    double prevError = error;
+
+    double firstError = desiredAngle - currAngle;
+
+    double random = 90;
+
+    //If we sense an object appropriately
+    if (front_distance.get() < senseDistance)
+    {
+        pros::lcd::print(6, "Job Done");
+        return 0;
+    }
+
+    if (start == 1)
+    {
+        while (front_distance.get() > senseDistance && currWait < waitTime / 2)
+        {
+            pros::lcd::print(6, "Pin: %i", front_distance.get());
+            left_mg.move(velocit);
+            right_mg.move(-velocit);
+            currWait += 20;
+
+            pros::delay(20);
+        }
+
+        if (front_distance.get() < senseDistance)
+        {
+            left_mg.move_velocity(0);
+            right_mg.move_velocity(0);
+
+            left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            return 0;
+        }
+
+        left_mg.move_velocity(0);
+        right_mg.move_velocity(0);
+
+        left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+        right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+        // Turn the other way
+        while (front_distance.get() > senseDistance && currWait < waitTime + waitTime / 2)
+        {
+            pros::lcd::print(6, "Pin: %i", front_distance.get());
+            left_mg.move(-velocit);
+            right_mg.move(velocit);
+            currWait += 20;
+
+            pros::delay(20);
+        }
+    }
+    else
+    {
+        while (front_distance.get() > senseDistance && currWait < waitTime / 2)
+        {
+            pros::lcd::print(6, "Pin: %i", front_distance.get());
+            left_mg.move(-velocit);
+            right_mg.move(velocit);
+            currWait += 20;
+
+            pros::delay(20);
+        }
+
+        if (front_distance.get() < senseDistance)
+        {
+            left_mg.move_velocity(0);
+            right_mg.move_velocity(0);
+
+            left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+            return 0;
+        }
+
+        left_mg.move_velocity(0);
+        right_mg.move_velocity(0);
+
+        left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+        right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+        // Turn the other way
+        while (front_distance.get() > senseDistance && currWait < waitTime + waitTime / 2)
+        {
+            pros::lcd::print(6, "Pin: %i", front_distance.get());
+            left_mg.move(velocit);
+            right_mg.move(-velocit);
+            currWait += 20;
+
+            pros::delay(20);
+        }
+    }
+
+    
+
+    left_mg.move_velocity(0);
+    right_mg.move_velocity(0);
+
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+    pros::lcd::print(6, "Final Pin Distance: %i", front_distance.get());
+    return 0;
+}
+
+int oppositeTurnToPin(double velocit, int senseDistance, int waitTime)
+{
+    double largest_error = 400; 
+    //Senses big thing to avoid hitting the ground
+    double threshold_degrees = 10;
+
+    double derivative = 0;
+
+    double integral = 0;
+    double power = 0;
+    int currWait = 0;
+    double currAngle = inertial.get_rotation();
+    double prevAngle = inertial.get_rotation();
+
+    // Currently a sweep of 10 degrees
+    double desiredAngle = currAngle + threshold_degrees;
+
+    double error = desiredAngle - currAngle;
+    double prevError = error;
+
+    double firstError = desiredAngle - currAngle;
+
+    double random = 90;
+
+    // If we sense an object appropriately
+    if (front_distance.get() > senseDistance && front_distance.get() < largest_error)
+    {
+        pros::lcd::print(6, "Pin: %i", front_distance.get());
+        return 0;
+    }
+
+    while ((front_distance.get() < senseDistance || front_distance.get() > largest_error) && currWait < waitTime / 2)
+    {
+        pros::lcd::print(6, "Pin: %i", front_distance.get());
+        left_mg.move(40);
+        right_mg.move(-40);
+        currWait += 20;
+
+        pros::delay(20);
+    }
+
+    if (front_distance.get() > senseDistance && front_distance.get() < largest_error)
+    {
+        left_mg.move_velocity(0);
+        right_mg.move_velocity(0);
+
+        left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+        right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+        return 0;
+    }
+
+    left_mg.move_velocity(0);
+    right_mg.move_velocity(0);
+
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+    // Turn the other way
+    while ((front_distance.get() < senseDistance || front_distance.get() > largest_error) && currWait < waitTime + waitTime / 2)
+    {
+        pros::lcd::print(6, "Pin: %i", front_distance.get());
+        left_mg.move(-40);
+        right_mg.move(40);
+        currWait += 20;
+
+        pros::delay(20);
+    }
+
+    left_mg.move_velocity(0);
+    right_mg.move_velocity(0);
+
+    left_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+
+    pros::lcd::print(6, "Final Pin Distance: %i", front_distance.get());
+    return 0;
+}
+
 void recalibrateInertial()
 {
     inertial.reset();
