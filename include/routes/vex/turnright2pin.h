@@ -6,7 +6,7 @@
 #include "lemlib/api.hpp"
 
 
-void turnRight2pin()
+void turnRight1pin()
 {
 
     clamp_piston.set_value(true);

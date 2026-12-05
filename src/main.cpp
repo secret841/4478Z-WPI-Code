@@ -2,8 +2,17 @@
 #include "functions.h"
 #include "motors.h"
 #include "lemlib/api.hpp"
+
+//Vex Autons
 #include "routes/vex/turnleft2pin.h"
 #include "routes/vex/turnright3pin.h"
+#include "routes/vex/turnleft3pin.h"
+#include "routes/vex/turnright1pin.h"
+#include "routes/vex/turnleft1pin.h"
+#include "routes/vex/vexprog.h"
+
+
+//RECF Autons
 #include "routes/recf/2pinrollerright.h"
 #include "routes/recf/3pinright.h"
 #include "routes/recf/2pinrollerleft.h"
@@ -17,32 +26,34 @@
  * When this callback is fired, it will toggle line 2 of the LCD text between
  * "I was pressed!" and nothing.
  */
-
-int auton = 2;
+	
+int auton = 5;
 void on_center_button()
 {
 	auton++;
 	if (auton == 1)
 	{
 		//pros::lcd::print(4, "2 Pin Roller Right Side Selected");
-		pros::lcd::print(4, "Turn Left 2 Pin");
+		pros::lcd::print(4, "Turn Left 3 Pin - VEX AUTO");
 	}
 	else if (auton == 2)
 	{
 		// pros::lcd::print(4, "3 Pin Right Side Selected");
-		pros::lcd::print(4, "Turn Right 3 Pin");
+		pros::lcd::print(4, "Turn Right 3 Pin - VEX AUTO");
 	}
 	else if (auton == 3)
 	{
-		pros::lcd::print(4, "Skills Auto (TURN RIGHT FIRST) Selected");
+		pros::lcd::print(4, "Turn Left 1 Pin - VEX AUTO");
+		//pros::lcd::print(4, "Skills Auto (TURN RIGHT FIRST) Selected");
 	}
 	else if (auton == 4)
 	{
-		pros::lcd::print(4, "2 Pin Roller Left Side Selected");
+		pros::lcd::print(4, "Turn Right 1 Pin - VEX AUTO");
+		//pros::lcd::print(4, "2 Pin Roller Left Side Selected");
 	}
 	else if (auton == 5)
 	{
-		pros::lcd::print(4, "3 Pin Left Side Selected");
+		pros::lcd::print(4, "VEX PROG SKILLS");
 	}
 	else
 	{
@@ -119,7 +130,7 @@ void autonomous()
 	// Turn Left First
 	if (auton == 1)
 	{
-		twopinrollerright();
+		turnleft3pin(); 
 	}
 	// Turn Right First
 	else if (auton == 2)
@@ -130,16 +141,18 @@ void autonomous()
 	// Skills Auton - MUST FLIP TO BE AUTON 2
 	else if (auton == 3)
 	{
-		midstackskills();
+		//midstackskills();
+		turnleft1pin(); 
 	}
 
 	else if (auton == 4)
 	{
-		twopinrollerleft();
+		//twopinrollerleft();
+		turnright1pin(); 
 	}
 	else if (auton == 5)
 	{
-		threepinleft();
+		vexprog();
 	}
 
 	// Clamp_error set in degrees
@@ -163,7 +176,7 @@ void autonomous()
  */
 void opcontrol()
 {
-	bool piston_val = true;
+	bool piston_val = false;
 
 	while (true)
 	{
