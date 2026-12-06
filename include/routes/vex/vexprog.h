@@ -43,7 +43,7 @@ void vexprog()
 
     // Go forward until we are like halfway there
     drivePID(16, 1.3, 850);
-    turnToPin(1, 450, 1050, 30);
+    turnToPin(1, 550, 1050, 30);
 
     sensePinStop(20, 180, 190, 1, 1300, 25);
 
@@ -94,7 +94,7 @@ void vexprog()
     drivePID(40, 0.9, 1700); 
     clamp_piston.set_value(true); //Clamp pin
 
-    drivePID(-14, 1, 1000); //Back out of goal
+    drivePID(-15.5, 1, 1000); //Back out of goal
 
     cascade_left.move_relative(2200, 600); // Lift up cascade slightly
     cascade_right.move_relative(2200, 600);
@@ -132,11 +132,14 @@ void vexprog()
     drivePID(25, 1, 1000);
     clamp_piston.set_value(true); // Clamp pin
 
+    cascade_left.move_relative(500, 600);
+    cascade_right.move_relative(500, 600);
 
-    drivePID(-14, 1, 1000); // Back out of goal
+    pros::delay(200); 
 
-    cascade_left.move_relative(100, 600); 
-    cascade_right.move_relative(100, 600); 
+    drivePID(-14, 1, 1000); // Back out of matchloader
+
+  
 
     cascade_left.move_relative(3400, 600); // Lift up cascade slightly
     cascade_right.move_relative(3400, 600);
@@ -147,13 +150,16 @@ void vexprog()
     
 
     drivePID(30, 0.9, 2000);
-    cascade_left.move_relative(-3200, 600); // Lift up cascade slightly
-    cascade_right.move_relative(-3200, 600);
+    cascade_left.move_relative(-3400, 600); // Lift up cascade slightly
+    cascade_right.move_relative(-3400, 600);
 
     drivePID(8, 1, 1000); // Continuously drive forward into goal
     pros::delay(1000);
 
     clamp_piston.set_value(false);
+
+    drivePID(-8, 1, 500); 
+    turnPID(260, 1, 1000); 
     drivePID(-40, 0.85, 1800); //Slam into wall
 
     drivePID(5, 1, 500);
@@ -171,23 +177,28 @@ void vexprog()
     clamp_piston.set_value(true);
     pros::delay(200); 
 
-    drivePID(-14, 1, 1000); // Back out of goal
+    cascade_left.move_relative(500, 600); 
+    cascade_right.move_relative(500, 600); 
+
+    pros::delay(200); 
+
+    drivePID(-16, 1, 1000); // Back out of goal
 
     cascade_left.move_relative(3800, 600); // Lift up cascade slightly - number 7 or smth
     cascade_right.move_relative(3800, 600);
-    turnPID(270, 1, 900); // Turn towards goal again
+    turnPID(265, 1, 900); // Turn towards goal again
 
     pros::delay(1500); 
 
     drivePID(30, 0.9, 2000);
-    cascade_left.move_relative(-3800, 600); // Lift up cascade slightly
+    cascade_left.move_relative(-3800, 600); // Lift cascade down
     cascade_right.move_relative(-3800, 600);
 
     pros::delay(1000);
 
     clamp_piston.set_value(false);
 
-    drivePID(-14, 1, 1000); 
-    turnPID(-55, 1, 1500); 
-    drivePID(43, 1, 1000); 
+    drivePID(-16, 1, 1000); 
+    turnPID(-35, 1, 1500); 
+    drivePID(55, 1, 3000); 
 }
