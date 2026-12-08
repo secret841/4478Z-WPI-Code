@@ -27,14 +27,14 @@
  * "I was pressed!" and nothing.
  */
 	
-int auton = 5;
+int auton = 1;
 void on_center_button()
 {
 	auton++;
 	if (auton == 1)
 	{
 		//pros::lcd::print(4, "2 Pin Roller Right Side Selected");
-		pros::lcd::print(4, "Turn Left 3 Pin - VEX AUTO");
+		pros::lcd::print(4, "Three Pin Right + Toggle RECF");
 	}
 	else if (auton == 2)
 	{
@@ -130,7 +130,7 @@ void autonomous()
 	// Turn Left First
 	if (auton == 1)
 	{
-		turnleft3pin(); 
+		threepinright(); 
 	}
 	// Turn Right First
 	else if (auton == 2)

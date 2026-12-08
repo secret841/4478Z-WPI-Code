@@ -13,22 +13,21 @@ void threepinright()
 
     // Comment out all instances of clamping for now
     clamp_piston.set_value(true);
-    pros::delay(100);
 
-    cascade_left.move_relative(850, 600);
-    cascade_right.move_relative(850, 600);
+    cascade_left.move_relative(650, 600);
+    cascade_right.move_relative(650, 600);
 
-    drivePID(-22, 1.2, 750); // Back up, clear two pins
-    drivePID(7, 1, 450);   // Get back in position
+    drivePID(-22, 1.2, 700); // Back up, clear two pins
+    drivePID(6, 1.2, 300);   // Get back in position
 
     //chassis.turnToHeading(90, 1000); //
-    turnPID(90, 1.2, 900); // Turn towards goal
-    driveAndSlowPID(22.5, 250, 1, 900);
+    turnPID(90, 1.2, 800); // Turn towards goal
+    driveAndSlowPID(22.5, 250, 1.3, 650);
 
-    cascade_left.move_relative(-950, 600);
-    cascade_right.move_relative(-950, 600);
+    cascade_left.move_relative(-650, 600);
+    cascade_right.move_relative(-650, 600);
 
-    drivePID(9, 1, 350);
+    drivePID(9, 1, 400);
     
     clamp_piston.set_value(false); // PLOP!
     pros::delay(50);
@@ -36,55 +35,55 @@ void threepinright()
     drivePID(-27, 1, 950); // Back out of goal
 
     pros::delay(50); 
-    turnPID(0, 1, 950);
+    turnPID(-2, 1.1, 800);
 
-    driveAndClampPID(18, 100, 20, 1, 950); // Clamp at match loader here
+    driveAndClampPID(32, 100, 20, 1.8, 650); // Clamp at match loader here
 
-    pros::delay(100); 
+    pros::delay(50); 
     cascade_left.move_relative(220, 600);  // Lift up cascade slightly
     cascade_right.move_relative(220, 600);
 
-    drivePID(-13.8, 1, 900); // Back out of matchloader
+    drivePID(-12, 1, 650); // Back out of matchloader
 
     cascade_left.move_relative(1050, 600);
     cascade_right.move_relative(1050, 600);
 
-    turnPID(90, 1, 900);
-    driveAndSlowPID(31, 350, 1, 950);
+    turnPID(90, 1, 850);
+    driveAndSlowPID(31, 350, 1.6, 700);
 
     cascade_left.move_relative(-750, 600);
     cascade_right.move_relative(-750, 600);
 
     turnPID(90, 1, 150); 
-    drivePID(5, 1, 300);
+    drivePID(5, 1, 150);
 
     clamp_piston.set_value(false); // PLOP
 
     drivePID(-27, 1, 950); // Back out of goal again
-    pros::delay(100);
+    pros::delay(50);
 
     cascade_left.move_relative(-300, 600); // Put cascade down
     cascade_right.move_relative(-300, 600);
-    turnPID(0, 1, 950);
+    turnPID(0, 1, 700);
 
-    driveAndClampPID(23.5, 100, 20, 1.2, 900); // Clamp at match loader here
+    driveAndClampPID(32, 100, 20, 1.8, 600); // Clamp at match loader here
 
-    pros::delay(100); 
+    pros::delay(50); 
    
     cascade_left.move_relative(120, 600);    // Lift up cascade slightly
     cascade_right.move_relative(120, 600);
 
-    drivePID(-14, 1, 700); // Back out of matchloader
+    drivePID(-12, 1, 650); // Back out of matchloader
 
-    cascade_left.move_relative(1500, 600); // Lift up cascade slightly
-    cascade_right.move_relative(1500, 600);
-    turnPID(90, 1, 900); // Turn towards goal again
+    cascade_left.move_relative(1300, 600); // Lift up cascade slightly
+    cascade_right.move_relative(1300, 600);
+    turnPID(90, 1, 750); // Turn towards goal again
 
     //pros::delay(28000);
-    driveAndSlowPID(32, 450, 1.3, 1000);
+    driveAndSlowPID(32, 450, 1.8, 700);
 
-    cascade_left.move_relative(-950, 520);
-    cascade_right.move_relative(-950, 520);
+    cascade_left.move_relative(-950, 600);
+    cascade_right.move_relative(-950, 600);
 
     current_cascadePos = cascade_left.get_position(); //Tracks cascade position to get rid of error
 
@@ -93,25 +92,17 @@ void threepinright()
     current_cascadePos = cascade_left.get_position();
     clamp_piston.set_value(false); // PLOP
 
-    pros::delay(300);
-
-    cascade_left.move_relative(-1250, 520);
-    cascade_right.move_relative(-1250, 520);
+    cascade_left.move_relative(-1250, 600);
+    cascade_right.move_relative(-1250, 600);
 
     current_cascadePos = cascade_left.get_position();
 
-    drivePID(-29, 1, 950); // Back out of goal again - 4th pin
+    drivePIDUncapped(-15, 1.5, 650); // Back out of goal again
+    turnPID(25, 1.5, 350); 
 
-    turnPID(0, 1, 1000);
-    cascade_left.move_relative(-500, 600); 
-    cascade_right.move_relative(-500, 600); 
+    drivePIDUncapped(18, 1.5, 700); 
 
-    driveAndClampPID(23.5, 100, 20, 1, 900); // Clamp at match loader here
+    turnPID(95, 1.5, 350); 
 
-    pros::delay(100);
-
-    cascade_left.move_relative(120, 600); // Lift up cascade slightly
-    cascade_right.move_relative(120, 600);
-
-    drivePID(-14, 1, 700); // Back out of matchloader
+    drivePIDUncapped(15, 1.5, 700); 
 }

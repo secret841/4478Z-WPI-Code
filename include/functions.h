@@ -243,11 +243,6 @@ void drivePIDUncapped(double desired_inches, double velocita, int waitTime)
         left_mg.move(power);
         right_mg.move(power);
 
-        if (currTime > waitTime)
-        {
-            return; 
-        }
-
        prev_pos = curr_pos;
        currTime += 20; 
 
@@ -618,7 +613,7 @@ void cascadeDown(int waitTime)
 }
 
 //Bot radius set to 11.625
-void driveInArc(double arcRadius, double desiredDegrees, int waitTime)
+void driveInArc(double arcRadius, double desiredDegrees, int velocit, int waitTime)
 {
     double radius1 = arcRadius - ((radiusBot) / 2); 
     double radius2 = arcRadius + ((radiusBot) / 2); 
@@ -626,11 +621,11 @@ void driveInArc(double arcRadius, double desiredDegrees, int waitTime)
     double ratio = radius1 / radius2; 
 
     int currTime = 0; 
-    double currentVelocity = 300; 
+    double currentVelocity = velocit; 
 
     double currAngle = inertial.get_rotation();
     double error = desiredDegrees - currAngle; 
-    while (fabs(error) > 0.5 && currTime < waitTime)
+    while (fabs(error) > 2.5 && currTime < waitTime)
     {
         error = desiredDegrees - currAngle;
 

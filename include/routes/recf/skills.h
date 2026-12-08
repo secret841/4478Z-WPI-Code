@@ -156,7 +156,7 @@ void skills()
     cascade_left.move_relative(2100, 600); 
     cascade_right.move_relative(2100, 600); 
 
-    driveInArc(24, 180, 2500);
+    driveInArc(24, 180, 600, 2500);
  
     drivePID(15, 1, 1000);
 
