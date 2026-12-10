@@ -419,7 +419,8 @@ void driveAndSlowPID(double desired_inches, double distSlowDown, double velocit,
     return;
 }
 
-double tKP = 1.1, tKI = 0, tKD = 0.35; 
+/// Started with 1.1, and 0.45
+double tKP = 1.1, tKI = 0, tKD = 0.45; 
 double min_turn_power = 16; 
 int turnPID(double desiredAngle, double velocit, int waitTime)
 {
@@ -440,7 +441,7 @@ int turnPID(double desiredAngle, double velocit, int waitTime)
 
     while (fabs(error) > 0.2 && currWait < waitTime)
     {
-        //pros::lcd::print(6, "currWait: %i", currWait);
+        pros::lcd::print(6, "error: %d", error);
         currAngle = inertial.get_heading(); 
         error = desiredAngle - currAngle;
 

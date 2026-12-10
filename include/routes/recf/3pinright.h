@@ -17,8 +17,9 @@ void threepinright()
     cascade_left.move_relative(650, 600);
     cascade_right.move_relative(650, 600);
 
-    drivePID(-22, 1.2, 700); // Back up, clear two pins
-    drivePID(6, 1.2, 300);   // Get back in position
+
+    drivePID(-12.5, 1.2, 650); // Back up, clear two pins - was a -22 start before
+    //drivePID(7, 1.2, 300);   // Get back in position
 
     //chassis.turnToHeading(90, 1000); //
     turnPID(90, 1.2, 800); // Turn towards goal
@@ -30,12 +31,12 @@ void threepinright()
     drivePID(9, 1, 400);
     
     clamp_piston.set_value(false); // PLOP!
-    pros::delay(50);
+    pros::delay(10);
 
-    drivePID(-27, 1, 950); // Back out of goal
+    drivePID(-27, 1, 900); // Back out of goal
 
-    pros::delay(50); 
-    turnPID(-2, 1.1, 800);
+    pros::delay(10); 
+    turnPID(2, 1.1, 650);
 
     driveAndClampPID(32, 100, 20, 1.8, 650); // Clamp at match loader here
 
@@ -43,7 +44,7 @@ void threepinright()
     cascade_left.move_relative(220, 600);  // Lift up cascade slightly
     cascade_right.move_relative(220, 600);
 
-    drivePID(-12, 1, 650); // Back out of matchloader
+    drivePID(-11, 1, 650); // Back out of matchloader
 
     cascade_left.move_relative(1050, 600);
     cascade_right.move_relative(1050, 600);
@@ -60,11 +61,11 @@ void threepinright()
     clamp_piston.set_value(false); // PLOP
 
     drivePID(-27, 1, 950); // Back out of goal again
-    pros::delay(50);
+    pros::delay(10);
 
     cascade_left.move_relative(-300, 600); // Put cascade down
     cascade_right.move_relative(-300, 600);
-    turnPID(0, 1, 700);
+    turnPID(0, 1.2, 650);
 
     driveAndClampPID(32, 100, 20, 1.8, 600); // Clamp at match loader here
 
@@ -73,7 +74,7 @@ void threepinright()
     cascade_left.move_relative(120, 600);    // Lift up cascade slightly
     cascade_right.move_relative(120, 600);
 
-    drivePID(-12, 1, 650); // Back out of matchloader
+    drivePID(-11, 1, 650); // Back out of matchloader
 
     cascade_left.move_relative(1300, 600); // Lift up cascade slightly
     cascade_right.move_relative(1300, 600);
@@ -97,12 +98,17 @@ void threepinright()
 
     current_cascadePos = cascade_left.get_position();
 
-    drivePIDUncapped(-15, 1.5, 650); // Back out of goal again
-    turnPID(25, 1.5, 350); 
+    drivePID(-8, 1, 450); // Back out of goal again
+    turnPID(20, 1.5, 500); 
 
-    drivePIDUncapped(18, 1.5, 700); 
+    drivePID(11, 1.8, 300); 
 
-    turnPID(95, 1.5, 350); 
+    turnPID(90, 1.5, 375); 
 
-    drivePIDUncapped(15, 1.5, 700); 
+    drivePID(30, 3.5, 450); 
+
+    turnPID(180, 3.5, 500);
+    drivePID(-20, 1.5, 400);
+    drivePID(10, 1.5, 200);  
+
 }
