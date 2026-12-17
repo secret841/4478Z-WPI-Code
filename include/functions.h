@@ -52,8 +52,8 @@ void driveAmount(double inches, double velocit, int waitTime)
     right_mg.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);*/
 }
 
-double kP = 0.155, kI = 0, kD = 0.1; 
-double min_power = 6; 
+double kP = 0.16, kI = 0, kD = 0.08; 
+double min_power = 9; 
 double max_power = 110;
 
 void drivePID(double desired_inches, double velocita, int waitTime)
@@ -73,7 +73,7 @@ void drivePID(double desired_inches, double velocita, int waitTime)
     double error = desired_position - curr_pos; 
 
     //pros::lcd::print(3, "Degrees: %f", desired_degrees);
-    while (fabs(error) > 1 && currTime < waitTime)
+    while (fabs(error) > 2 && currTime < waitTime)
     {
         curr_pos = (left_mg.get_position() + right_mg.get_position()) / 2;
        // pros::lcd::print(6, "currTime: %i", currTime); 
@@ -102,10 +102,6 @@ void drivePID(double desired_inches, double velocita, int waitTime)
         left_mg.move(power * velocita);
         right_mg.move(power * velocita);
 
-        if (currTime > waitTime)
-        {
-            return; 
-        }
 
        prev_pos = curr_pos;
        currTime += 20; 
@@ -314,7 +310,7 @@ void driveAndClampPID(double desired_inches, double distSlowDown, double clamp_e
         //Since we're so close - start clamping
         if (fabs(error) < clamp_error && firstTime)
         {
-            clamp_piston.set_value(true); 
+            clamp_piston.set_value(false); 
             firstTime = false;
         }
 
@@ -332,7 +328,7 @@ void driveAndClampPID(double desired_inches, double distSlowDown, double clamp_e
 
         pros::delay(20);
     }
-    clamp_piston.set_value(true);
+    clamp_piston.set_value(false);
     left_mg.move_velocity(0);
     right_mg.move_velocity(0);
 
@@ -409,7 +405,6 @@ void driveAndSlowPID(double desired_inches, double distSlowDown, double velocit,
 
         pros::delay(20);
     }
-    clamp_piston.set_value(true);
     left_mg.move_velocity(0);
     right_mg.move_velocity(0);
 
@@ -420,8 +415,8 @@ void driveAndSlowPID(double desired_inches, double distSlowDown, double velocit,
 }
 
 /// Started with 1.1, and 0.45
-double tKP = 1.1, tKI = 0, tKD = 0.45; 
-double min_turn_power = 16; 
+double tKP = 1.05, tKI = 0, tKD = 0.05; 
+double min_turn_power = 13; 
 int turnPID(double desiredAngle, double velocit, int waitTime)
 {
     double derivative = 0; 
@@ -439,9 +434,9 @@ int turnPID(double desiredAngle, double velocit, int waitTime)
 
     double random = 90; 
 
-    while (fabs(error) > 0.2 && currWait < waitTime)
+    while (fabs(error) > 0.15 && currWait < waitTime)
     {
-        pros::lcd::print(6, "error: %d", error);
+       // pros::lcd::print(6, "error: %d", error);
         currAngle = inertial.get_heading(); 
         error = desiredAngle - currAngle;
 
@@ -458,7 +453,7 @@ int turnPID(double desiredAngle, double velocit, int waitTime)
             pros::delay(10); 
         }
 
-        derivative =  prevError - error; 
+        derivative =  error - prevError; 
 
 
         power = ((tKP * error) + (tKI * integral) + (tKD * derivative)) * velocit; 
